@@ -7,20 +7,10 @@
  * lib/facility-nomenclature.ts's useFacilityType, outlet-scoped as of 2026-09-02) — this list
  * exists purely to pick a working starting persona, not to force a tier itself.
  *
- * "Chemist" and "Pharmacy" are NOT two different tiers — the pricing model itself says it in
- * plain words ("Afya Chemist — for standalone pharmacies & dispensaries... for a pharmacy or
- * chemist that dispenses..."). "Chemist" is just the tier's canonical name; there is no separate
- * facility_type for "pharmacy" to add. Both real pharmacy workflows this platform has ARE
- * represented here: the chemist tier's own New-Sale-first Pharmacy view (pharmacist.chemist@,
- * `facility_type=chemist`) and the full clinical tier's prescription-list Pharmacy view
- * (pharmacist.afya@, under the "clinic" group below) — 2026-09-02, added after a live report
- * that neither the tier NAME nor the clinical pharmacy persona were reachable/obvious from the
- * login screen.
- *
  * Seeded in auth-api's cmd/seed/seed_users.go (demoStaff) / seed_tenants.go (outletsByTenant).
- * pharmacist.chemist@ is scoped to the demo-chemist outlet (facility_type=chemist in its
- * metadata) — this is deliberately NOT pharmacist.afya@, which is scoped to demo-hospital (left
- * unclassified on purpose, so it keeps showing the full tier for sales demos).
+ * The pharmacist personas (pharmacist.chemist@ for the chemist tier, pharmacist.afya@ for the
+ * clinic) were removed on 2026-11-13 by owner decision, together with the old POS pharmacy
+ * outlet; the chemist tier group went with them.
  *
  * cashier.afya@ (added 2026-09-02) demos hospital-api's own RoleCashier — the universal
  * billing-desk role that collects ANY department's charge (a physician's consultation fee, lab,
@@ -43,26 +33,12 @@ export interface DemoPersonaGroup {
 
 export const DEMO_PERSONA_GROUPS: DemoPersonaGroup[] = [
   {
-    key: 'chemist',
-    title: 'Afya Chemist / Pharmacy',
-    description: 'Standalone walk-in sale + dispensing, no clinical workflow — a 1-2-person chemist shop or pharmacy counter.',
-    // Listed twice under two labels, not two accounts — this is genuinely ONE tier (see this
-    // file's own top comment) and there is no separate pharmacy-tier backend user to point a
-    // second card at. Both cards sign in as the identical pharmacist.chemist@ account; this is
-    // deliberately what the "Pharmacy" card should do, not a placeholder for a future one.
-    accounts: [
-      { label: 'Chemist', email: 'pharmacist.chemist@demo.codevertexafrica.com', password: 'DemoStaff2024!' },
-      { label: 'Pharmacy', email: 'pharmacist.chemist@demo.codevertexafrica.com', password: 'DemoStaff2024!' },
-    ],
-  },
-  {
     key: 'clinic',
     title: 'Afya Clinic / Facility / Hospital',
     description: 'Full clinical team — reception, triage, consultation, lab, pharmacy and billing.',
     accounts: [
       { label: 'Doctor', email: 'doctor@demo.codevertexafrica.com', password: 'DemoStaff2024!' },
       { label: 'Nurse', email: 'nurse@demo.codevertexafrica.com', password: 'DemoStaff2024!' },
-      { label: 'Pharmacist', email: 'pharmacist.afya@demo.codevertexafrica.com', password: 'DemoStaff2024!' },
       { label: 'Cashier', email: 'cashier.afya@demo.codevertexafrica.com', password: 'DemoStaff2024!' },
       { label: 'Records clerk', email: 'records@demo.codevertexafrica.com', password: 'DemoStaff2024!' },
       { label: 'Clinic manager', email: 'mgr.hospital@demo.codevertexafrica.com', password: 'DemoStaff2024!' },
