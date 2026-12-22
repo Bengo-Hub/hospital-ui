@@ -119,7 +119,7 @@ function RecheckModal({ prescriptionId, onClose }: { prescriptionId: string; onC
               </label>
               <Input value={allergyInput} onChange={(e) => setAllergyInput(e.target.value)} placeholder="e.g. penicillin, sulfa" />
               <p className="text-[11px] text-muted-foreground mt-1.5">
-                Re-checks the prescription's current lines against inventory's interaction engine. Merged with any allergies already on file.
+                Re-checks the prescription&rsquo;s current lines against inventory&rsquo;s interaction engine. Merged with any allergies already on file.
               </p>
             </div>
           )}

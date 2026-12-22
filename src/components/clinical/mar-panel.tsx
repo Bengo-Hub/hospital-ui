@@ -76,7 +76,7 @@ function ChartDoseForm({ admissionId, onClose }: { admissionId: string; onClose:
           <p className="text-xs text-muted-foreground">Loading…</p>
         ) : lineOptions.length === 0 ? (
           <div className="flex items-center justify-between gap-3">
-            <p className="text-xs text-muted-foreground">No active prescriptions for this admission's visit.</p>
+            <p className="text-xs text-muted-foreground">No active prescriptions for this admission&rsquo;s visit.</p>
             <Button size="sm" variant="outline" className="gap-1.5 shrink-0" onClick={() => setShowPrescriptionModal(true)}>
               <Plus className="h-3.5 w-3.5" />
               Write a prescription

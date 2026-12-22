@@ -21,7 +21,7 @@
 
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { toast } from 'sonner';
 import { FlaskConical, HeartPulse, Loader2, Pill, Plus, Stethoscope, X } from 'lucide-react';
 import { SearchableCombobox, type ComboboxOption } from '@bengo-hub/shared-ui-lib/combobox';
@@ -106,12 +106,14 @@ function ExaminationModal({ visit, onClose }: { visit: PatientVisit; onClose: ()
   const [showRecheckVitals, setShowRecheckVitals] = useState(false);
 
   // Prefill structured findings from a case being reopened (e.g. after lab results return) —
-  // doesn't clobber anything the clinician has already typed this session.
-  useEffect(() => {
-    if (!latestExam) return;
+  // doesn't clobber anything the clinician has already typed this session. Applied while
+  // rendering when a new exam arrives, not in an effect.
+  const [prefilledFrom, setPrefilledFrom] = useState<typeof latestExam>(undefined);
+  if (latestExam && latestExam !== prefilledFrom) {
+    setPrefilledFrom(latestExam);
     setReviewOfSystems((prev) => (Object.keys(prev).length ? prev : latestExam.review_of_systems ?? {}));
     setPhysicalExamFindings((prev) => (Object.keys(prev).length ? prev : latestExam.physical_exam_findings ?? {}));
-  }, [latestExam]);
+  }
 
   // Set once a save actually persisted a diagnosis — reveals the referral actions without
   // closing the modal, per "Refer to Lab/Pharmacy … available once a diagnosis is recorded".

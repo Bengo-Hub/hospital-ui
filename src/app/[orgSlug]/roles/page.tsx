@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Loader2, Lock, Plus, Save, Search, Shield, Sparkles, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge, Button, Card, CardContent, CardHeader } from '@/components/ui/base';
@@ -21,14 +21,14 @@ export default function RolesPage() {
   const { can } = useAppPermissions();
   const canManage = can(P.USERS_MANAGE);
   const { data: roles = [], isLoading: rolesLoading } = useHospitalRoles();
-  const [selectedCode, setSelectedCode] = useState<string | null>(null);
+  const [pickedCode, setSelectedCode] = useState<string | null>(null);
   const [showNew, setShowNew] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState<HospitalRoleOption | null>(null);
   const deleteRole = useDeleteRole();
 
-  useEffect(() => {
-    if (!selectedCode && roles.length) setSelectedCode(roles[0].code);
-  }, [roles, selectedCode]);
+  // Until a role is picked (or after the picked one is deleted) the first role is shown, derived
+  // here rather than set from an effect.
+  const selectedCode = pickedCode ?? roles[0]?.code ?? null;
 
   const selectedRole = roles.find((r) => r.code === selectedCode) ?? null;
 
@@ -162,17 +162,21 @@ function PermissionMatrix({
   role, canManage, onCustomized,
 }: { role: HospitalRoleOption; canManage: boolean; onCustomized: (code: string) => void }) {
   const { data: allPerms = [], isLoading } = useHospitalPermissions();
-  const { data: currentPerms = [], isLoading: currentLoading } = useRolePermissions(role.id);
+  const { data: currentPermsData, isLoading: currentLoading } = useRolePermissions(role.id);
   const updatePerms = useUpdateRolePermissions();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState('');
 
   // Pre-populate from the role's ACTUAL current grants whenever the selected role changes (or
   // its permissions finish loading) — without this, opening a role and hitting Save with no
-  // changes would silently wipe its permissions to nothing.
-  useEffect(() => {
-    setSelected(new Set(currentPerms.map((p) => p.code)));
-  }, [role.id, currentPerms]);
+  // changes would silently wipe its permissions to nothing. Applied while rendering when the role
+  // or its loaded grants change, not in an effect; the raw query data is compared, so the empty
+  // list used while loading does not count as a change on every render.
+  const [seededFrom, setSeededFrom] = useState<{ roleId: string; perms: typeof currentPermsData } | null>(null);
+  if (!seededFrom || seededFrom.roleId !== role.id || seededFrom.perms !== currentPermsData) {
+    setSeededFrom({ roleId: role.id, perms: currentPermsData });
+    setSelected(new Set((currentPermsData ?? []).map((p) => p.code)));
+  }
 
   const grouped = useMemo(() => {
     const q = query.trim().toLowerCase();

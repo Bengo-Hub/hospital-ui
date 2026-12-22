@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Building2, CalendarClock, Loader2, LogOut, Save, Settings } from 'lucide-react';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, Badge, Button } from '@/components/ui/base';
@@ -63,14 +63,17 @@ export default function ConfigPage() {
   const [hours, setHours] = useState<OperatingHours>({});
   const [uniformHours, setUniformHours] = useState(true);
 
-  useEffect(() => {
-    if (!config) return;
+  // The form starts from each newly loaded config. Reset while rendering, not in an effect, so
+  // there is no extra render with the old values (react.dev "adjusting state when a prop changes").
+  const [seededFrom, setSeededFrom] = useState<typeof config>(undefined);
+  if (config && config !== seededFrom) {
+    setSeededFrom(config);
     setAutoLogout(config.settings?.auto_logout_minutes != null ? String(config.settings.auto_logout_minutes) : '');
     setLandingView(config.settings?.default_landing_view ?? '');
     const initial = config.settings?.operating_hours ?? {};
     setHours(initial);
     setUniformHours(Object.keys(initial).length === 0 || !!isUniform(initial));
-  }, [config]);
+  }
 
   const validateAutoLogout = () => {
     if (autoLogout.trim() === '') {

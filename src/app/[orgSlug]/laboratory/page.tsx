@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { AlertTriangle, Banknote, ChevronDown, ChevronUp, FlaskConical, Loader2, Plus, ShieldCheck, TestTube2, XCircle, Zap, X } from 'lucide-react';
@@ -289,8 +289,11 @@ function ResultsModal({ order, onClose }: { order: LabOrder; onClose: () => void
     (l) => l.flag === 'critical' || values[l.id]?.flag === 'critical',
   );
 
-  useEffect(() => {
-    if (!data?.lines) return;
+  // Each newly loaded order adds a draft for any line that has none yet. Applied while rendering
+  // when the data changes, not in an effect.
+  const [draftedFrom, setDraftedFrom] = useState<typeof data>(undefined);
+  if (data?.lines && data !== draftedFrom) {
+    setDraftedFrom(data);
     setValues((prev) => {
       const next = { ...prev };
       data.lines.forEach((l) => {
@@ -306,7 +309,7 @@ function ResultsModal({ order, onClose }: { order: LabOrder; onClose: () => void
       });
       return next;
     });
-  }, [data]);
+  }
 
   const setField = (lineId: string, field: keyof ResultDraft, value: string) => {
     setValues((prev) => ({ ...prev, [lineId]: { ...prev[lineId], [field]: value } as ResultDraft }));

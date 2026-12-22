@@ -274,7 +274,7 @@ function NewWardModal({ onClose }: { onClose: () => void }) {
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
             </select>
-            <p className="text-xs text-muted-foreground mt-1">Classification only — for grouping/filtering. Doesn't replace the billing code below.</p>
+            <p className="text-xs text-muted-foreground mt-1">Classification only — for grouping/filtering. Doesn&rsquo;t replace the billing code below.</p>
           </div>
           <div>
             <label className="text-xs font-semibold text-muted-foreground mb-1 block">Billing Code (department=inpatient)</label>

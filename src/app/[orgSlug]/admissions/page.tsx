@@ -145,7 +145,7 @@ function AdmitModal({ onClose }: { onClose: () => void }) {
               />
             )}
             <p className="text-xs text-muted-foreground mt-1">
-              Not yet registered? Use "Register new patient…" below, then open a new visit for them.
+              Not yet registered? Use &ldquo;Register new patient…&rdquo; below, then open a new visit for them.
             </p>
           </div>
 
@@ -166,7 +166,7 @@ function AdmitModal({ onClose }: { onClose: () => void }) {
                 disabled={checkInVisit.isPending}
               />
             )}
-            <p className="text-xs text-muted-foreground mt-1">Only visits at "registered" status are shown.</p>
+            <p className="text-xs text-muted-foreground mt-1">Only visits at &ldquo;registered&rdquo; status are shown.</p>
             {!patientId && (
               <p className="text-[11px] text-muted-foreground mt-1">Select a registered patient above to open a new visit.</p>
             )}

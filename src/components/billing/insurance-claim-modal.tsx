@@ -166,7 +166,7 @@ export function InsuranceClaimModal({ title, amountLabel, visitId, onSubmit, onC
                 </select>
                 {!providersLoading && activeProviders.length === 0 && (
                   <p className="text-xs text-muted-foreground mt-1.5">
-                    No insurance providers are configured for this tenant yet — set one up in treasury's insurance admin first.
+                    No insurance providers are configured for this tenant yet — set one up in treasury&rsquo;s insurance admin first.
                   </p>
                 )}
               </div>
